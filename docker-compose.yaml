@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  ms-saudacoes:
+    image: jessicaapbueno/ms-saudacoes:latest
+    container_name: ms-saudacoes
+    networks:
+      - app-network
+
+  ms-pessoas:
+    image: jessicaapbueno/ms-pessoas:latest
+    container_name: ms-pessoas
+    networks:
+      - app-network
+
+  site-gerador:
+    image: jessicaapbueno/site-gerador:latest
+    container_name: site-gerador
+    ports:
+      - "8080:80"
+    depends_on:
+      - ms-saudacoes
+      - ms-pessoas
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
